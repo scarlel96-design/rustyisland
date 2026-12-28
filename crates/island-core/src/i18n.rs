@@ -358,7 +358,13 @@ mod tests {
         assert!(builtin_for("vi-VN").is_some_and(|c| c.tr("Today") == "Hôm nay"));
         assert_eq!(file_stem("ko-KR"), "ko");
         assert_eq!(code_for_langid(0x0412), "ko");
-        assert!(builtin_for("ko-KR").is_some_and(|c| c.tr("Today") == "오늘"));
+        assert!(builtin_for("ko-KR").is_some_and(|c| {
+            c.tr("Today") == "오늘"
+                && c.tr_args(
+                    "{month_name} {}",
+                    &[Arg::Named("month_name", "12월"), Arg::Pos("2026")],
+                ) == "2026년 12월"
+        }));
         assert!(builtin_for("de-DE").is_none());
     }
 
